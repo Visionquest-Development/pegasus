@@ -214,3 +214,22 @@
   table.pegasus-table tbody tr td { padding: 10px; }
 
   table.pegasus-table code { color: #d63384;}
+
+  /*
+   * CMB2 paints every focused input cream (.cmb2-wrap input:focus { background: #fffff8; }),
+   * including checkboxes and radios. WordPress draws the checked state as a white checkmark
+   * (::before) on the admin theme color, so while a checked box still has focus the checkmark
+   * sits on cream and disappears until the box loses focus. Keep the WordPress colors while focused.
+   */
+  .cmb2-wrap input[type="checkbox"]:focus,
+  .cmb2-wrap input[type="radio"]:focus {
+    background-color: #fff;
+  }
+
+  .cmb2-wrap input[type="checkbox"]:checked,
+  .cmb2-wrap input[type="checkbox"]:checked:focus,
+  .cmb2-wrap input[type="radio"]:checked,
+  .cmb2-wrap input[type="radio"]:checked:focus {
+    background-color: var(--wp-admin-theme-color, #2271b1);
+    border-color: var(--wp-admin-theme-color, #2271b1);
+  }
